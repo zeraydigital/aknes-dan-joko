@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24382f">
+<title>Undangan Pernikahan | Aknes & Joko</title>
+<style>
+:root{
+  --green:#24382f; --green2:#344d40; --gold:#c7a66a; --cream:#f7f1e5;
+  --ink:#2e3029; --muted:#777568; --white:#fffdf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit}
+.page{
+  min-height:100svh;display:none;position:relative;overflow:hidden;
+  padding:clamp(22px,5vw,54px) 18px 90px;
+  background:
+    radial-gradient(ellipse at 8% 10%,rgba(199,166,106,.16),transparent 35%),
+    radial-gradient(ellipse at 92% 90%,rgba(36,56,47,.12),transparent 35%),
+    var(--cream);
+}
+.page.active{display:flex;align-items:center;justify-content:center;animation:pageIn .8s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.page:before,.page:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(164,128,70,.45);border-radius:48% 52% 45% 55%;width:210px;height:290px;transform:rotate(35deg)}
+.page:before{top:-175px;left:-95px}.page:after{bottom:-190px;right:-100px;transform:rotate(215deg)}
+.frame{width:min(100%,720px);position:relative;z-index:1;text-align:center;padding:clamp(25px,6vw,58px);border:1px solid rgba(166,132,78,.6);outline:1px solid rgba(166,132,78,.25);outline-offset:7px;background:rgba(255,253,248,.88);box-shadow:0 18px 55px rgba(43,48,37,.09)}
+.eyebrow{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;font-size:.68rem;color:#927444}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.5rem,9vw,5rem);line-height:1.04;font-weight:normal;color:var(--green);margin:18px 0}
+h2{font-size:clamp(1.8rem,6vw,3rem);font-weight:normal;color:var(--green);margin:12px 0 22px}
+h3{font-size:1.35rem;font-weight:normal;color:var(--green)}
+p{line-height:1.8}
+.small{font-size:.92rem;color:var(--muted)}
+.ornament{color:var(--gold);font-size:1.5rem;letter-spacing:.4em;margin:12px 0}
+.names{font-size:clamp(2rem,7vw,3.7rem);color:var(--green);line-height:1.25}
+.amp{font-size:1.2rem;color:var(--green);font-weight:bold;letter-spacing:.05em}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--gold);background:var(--green);color:#fffdf8;
+  padding:13px 23px;border-radius:2px;cursor:pointer;transition:.25s;margin:7px;
+}
+.btn:hover{background:#405b4a;transform:translateY(-2px)}
+.btn.secondary{background:transparent;color:var(--green)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rule{width:90px;height:1px;background:var(--gold);margin:22px auto}
+.quote{font-style:italic;font-size:1.04rem;color:#4d5147}
+.arabic{font-size:1.45rem;line-height:2.1;color:var(--green);direction:rtl}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.info{padding:22px 14px;border:1px solid rgba(166,132,78,.45);background:#fffdf8}
+.countdown{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:22px 0}
+.timebox{min-width:68px;padding:12px 9px;background:var(--green);color:white}
+.timebox strong{display:block;font-size:1.7rem;font-weight:normal}
+.timebox span{font: .65rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e7d8b7}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.gallery img{width:100%;height:220px;object-fit:cover;background:#e5ddce;border:4px solid white;box-shadow:0 4px 15px #00000012}
+.account{padding:18px;border:1px dashed var(--gold);background:#fff}
+.account strong{display:block;font-size:1.25rem;letter-spacing:.08em;margin:8px}
+.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:5px;padding:10px;background:rgba(36,56,47,.96);backdrop-filter:blur(8px)}
+.nav button{border:1px solid #8c7957;background:transparent;color:#fff;padding:9px 12px;font: .72rem Arial,sans-serif;cursor:pointer}
+.nav button[aria-current="page"]{background:var(--gold);color:#1f2d25}
+.music{position:fixed;z-index:11;right:14px;top:14px;border-radius:50%;width:44px;height:44px;background:var(--green);color:white;border:1px solid var(--gold);cursor:pointer}
+.music.playing{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.footer-note{font-size:.75rem;color:var(--muted);margin-top:25px}
+@media(max-width:560px){
+ .page{padding:22px 15px 82px}
+ .frame{padding:30px 19px}
+ .info-grid{grid-template-columns:1fr}
+ .gallery img{height:160px}
+ .nav{gap:3px;overflow-x:auto;justify-content:flex-start}
+ .nav button{flex:0 0 auto;padding:9px 10px;font-size:.67rem}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Musik baru mulai setelah pengunjung menekan tombol putar / buka undangan. -->
+<audio id="weddingMusic" loop preload="none">
+  <source src="Kevin_MacLeod_-_Canon_in_D_Major(chosic.com).mp3" type="audio/mpeg">
+  Browser Bapak/Ibu/Saudara/i tidak mendukung pemutar audio.
+</audio>
+<button class="music" id="musicBtn" type="button" aria-label="Putar musik" title="Putar / jeda musik">♫</button>
+
+<main>
+  <!-- HALAMAN 1: SAMPUL -->
+  <section class="page active" id="page1">
+    <div class="frame">
+      <div class="eyebrow">The Wedding Celebration</div>
+      <div class="ornament">❧ ✦ ❧</div>
+      <p class="small">UNDANGAN PERNIKAHAN</p>
+      <h1>Aknes<br>&amp; Joko</h1>
+      <div class="rule"></div>
+      <p class="small">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <p><strong>Klg. besar Mamah Neneng</strong></p>
+      <p class="small">Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia kami.</p>
+      <button class="btn" type="button" onclick="openInvitation()">Buka Undangan ✦</button>
+      <div class="footer-note">Nuansa adat Jawa &amp; Sunda · Dengan doa dan cinta</div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 2: PEMBUKA, DOA, DAN HADIS -->
+  <section class="page" id="page2">
+    <div class="frame">
+      <div class="eyebrow">Assalamu’alaikum Warahmatullahi Wabarakatuh</div>
+      <div class="ornament">❧ ✦ ❧</div>
+      <h2>Dengan Memohon Rahmat Allah SWT</h2>
+      <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu pada pernikahan kami.</p>
+      <div class="rule"></div>
+      <h3>Doa Pernikahan</h3>
+      <p class="arabic">بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+      <p class="quote">“Semoga Allah memberkahimu, melimpahkan keberkahan atasmu, dan menyatukan kalian berdua dalam kebaikan.”</p>
+      <p class="small">Doa yang diajarkan Rasulullah SAW untuk pasangan yang menikah.</p>
+      <div class="rule"></div>
+      <h3>Ayat tentang Pernikahan</h3>
+      <p class="quote">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu ... agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+      <p class="small">QS. Ar-Rum: 21 (petikan makna)</p>
+      <div class="rule"></div>
+      <h3>Hadis</h3>
+      <p class="quote">“Wahai para pemuda, barang siapa di antara kalian telah mampu, hendaklah ia menikah...”</p>
+      <p class="small">HR. Bukhari dan Muslim (petikan hadis tentang anjuran menikah).</p>
+      <button class="btn" onclick="showPage(3)">Lanjutkan</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 3: MEMPELAI -->
+  <section class="page" id="page3">
+    <div class="frame">
+      <div class="eyebrow">Dua Hati, Satu Tujuan</div>
+      <div class="ornament">❧ ✦ ❧</div>
+      <p class="small">Dengan segala kerendahan hati, kami mempersembahkan</p>
+      <div class="names">R Aknes Utami Ningsih</div>
+      <p class="small">Putri dari Bapak Rd Djunov Djusawal &amp; Ibu Dewi Sulastri</p>
+      <h2 style="font-size:2rem;margin:15px 0">&amp;</h2>
+      <div class="names">Joko Sugianto</div>
+      <p class="small">Putra dari Bapak H. Mian &amp; Ibu Hj. Nisah</p>
+      <div class="rule"></div>
+      <p class="quote">“Mugi janten kulawarga anu sakinah, mawaddah, warahmah.”</p>
+      <p class="small">Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</p>
+      <button class="btn" onclick="showPage(4)">Lihat Jadwal Acara</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 4: JADWAL DAN HITUNG MUNDUR -->
+  <section class="page" id="page4">
+    <div class="frame">
+      <div class="eyebrow">Save The Date</div>
+      <div class="ornament">❧ ✦ ❧</div>
+      <h2>Hari Bahagia Kami</h2>
+      <p class="small">Minggu, 27 Desember 2026</p>
+      <div class="countdown" id="countdown">
+        <div class="timebox"><strong id="days">00</strong><span>Hari</span></div>
+        <div class="timebox"><strong id="hours">00</strong><span>Jam</span></div>
+        <div class="timebox"><strong id="minutes">00</strong><span>Menit</span></div>
+        <div class="timebox"><strong id="seconds">00</strong><span>Detik</span></div>
+      </div>
+      <div class="info-grid">
+        <div class="info">
+          <h3>Akad Nikah</h3>
+          <p><strong>08.00 WIB – Selesai</strong></p>
+          <p class="small">Minggu, 27 Desember 2026</p>
+        </div>
+        <div class="info">
+          <h3>Resepsi</h3>
+          <p><strong>11.00 – 14.00 WIB</strong></p>
+          <p class="small">Minggu, 27 Desember 2026</p>
+        </div>
+      </div>
+      <div class="rule"></div>
+      <h3>Lokasi Acara</h3>
+      <p>Jl. Sumatra Raya No.31<br>Kota Bekasi, Provinsi Jawa Barat</p>
+      <a class="btn secondary" href="https://maps.app.goo.gl/h7irS4LLNtYPjLvUA?g_st=awb" target="_blank" rel="noopener">Lihat Lokasi</a>
+      <button class="btn" onclick="showPage(5)">Lihat Galeri</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 5: GALERI FOTO DARI LINK -->
+  <section class="page" id="page5">
+    <div class="frame">
+      <div class="eyebrow">Our Moments</div>
+      <div class="ornament">❧ ✦ ❧</div>
+      <h2>Galeri Bahagia</h2>
+      <p class="small">Sepenggal cerita perjalanan kami.</p>
+      <div class="gallery">
+        <img src="WhatsApp Image 2026-12-15 at 20.58.48.jpeg" alt="Foto pasangan 1" loading="lazy">
+        <img src="WhatsApp Image 2026-12-15 at 20.56.04.jpeg" alt="Foto pasangan 2" loading="lazy">
+        <img src="1.jpeg" alt="Foto pasangan 3" loading="lazy">
+        <img src="2.jpeg" alt="Foto pasangan 4" loading="lazy">
+        <img src="3.jpeg" alt="Foto pasangan 5" loading="lazy">
+        <img src="4.jpeg" alt="Foto pasangan 6" loading="lazy">
+      </div>
+      <button class="btn" onclick="showPage(6)">Amplop Digital</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 6: AMPLOP DIGITAL -->
+  <section class="page" id="page6">
+    <div class="frame">
+      <div class="eyebrow">Wedding Gift</div>
+      <div class="ornament">❧ ✦ ❧</div>
+      <h2>Amplop Digital</h2>
+      <p>Doa restu Bapak/Ibu/Saudara/i merupakan hadiah terindah bagi kami. Namun, apabila Bapak/Ibu berkenan berbagi tanda kasih, dapat melalui rekening berikut.</p>
+      <div class="account">
+        <p class="small">BANK BCA</p>
+        <strong id="accountNumber">8850930431</strong>
+        <p>a.n. R Aknes Utami Ningsih</p>
+        <button class="btn" onclick="copyAccount()">Salin Nomor Rekening</button>
+      </div>
+      <p id="copyStatus" class="small" aria-live="polite"></p>
+      <div class="rule"></div>
+      <p class="quote">Hatur nuhun parantos masihan doa sareng restu.</p>
+      <p class="small">Terima kasih atas doa dan kehadiran Bapak/Ibu/Saudara/i.</p>
+      <p><strong>Wassalamu’alaikum Warahmatullahi Wabarakatuh</strong></p>
+      <button class="btn secondary" onclick="showPage(1)">Kembali ke Sampul</button>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Navigasi halaman">
+  <button type="button" data-page="1" aria-current="page" onclick="showPage(1)">Sampul</button>
+  <button type="button" data-page="2" onclick="showPage(2)">Pembuka</button>
+  <button type="button" data-page="3" onclick="showPage(3)">Mempelai</button>
+  <button type="button" data-page="4" onclick="showPage(4)">Acara</button>
+  <button type="button" data-page="5" onclick="showPage(5)">Galeri</button>
+  <button type="button" data-page="6" onclick="showPage(6)">Hadiah</button>
+</nav>
+
+<script>
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll(".nav button");
+const audio = document.getElementById("weddingMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function showPage(number){
+  pages.forEach((page,index)=>{
+    page.classList.toggle("active", index === number-1);
+  });
+  navButtons.forEach(button=>{
+    if(Number(button.dataset.page) === number) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openInvitation(){
+  showPage(2);
+  // Browser biasanya mensyaratkan interaksi pengguna sebelum audio dapat diputar.
+  audio.play().then(()=>{
+    musicBtn.classList.add("playing");
+    musicBtn.setAttribute("aria-label","Jeda musik");
+  }).catch(()=>{});
+}
+
+musicBtn.addEventListener("click", async ()=>{
+  if(audio.paused){
+    try{
+      await audio.play();
+      musicBtn.classList.add("playing");
+      musicBtn.setAttribute("aria-label","Jeda musik");
+    }catch(error){
+      alert("Musik belum dapat diputar. Periksa link file MP3 Bapak/Ibu/Saudara/i.");
+    }
+  }else{
+    audio.pause();
+    musicBtn.classList.remove("playing");
+    musicBtn.setAttribute("aria-label","Putar musik");
+  }
+});
+
+// Atur tanggal dan jam acara di sini: format YYYY-MM-DDTHH:MM:SS+07:00
+const weddingDate = new Date("2026-12-27T08:00:00+07:00");
+function updateCountdown(){
+  const now = new Date();
+  let diff = Math.max(0, weddingDate - now);
+  const days = Math.floor(diff / 86400000); diff %= 86400000;
+  const hours = Math.floor(diff / 3600000); diff %= 3600000;
+  const minutes = Math.floor(diff / 60000); diff %= 60000;
+  const seconds = Math.floor(diff / 1000);
+  document.getElementById("days").textContent = String(days).padStart(2,"0");
+  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+async function copyText(value){
+  try{
+    await navigator.clipboard.writeText(value);
+    document.getElementById("copyStatus").textContent = "Berhasil disalin.";
+  }catch(error){
+    const temporary = document.createElement("textarea");
+    temporary.value = value;
+    document.body.appendChild(temporary);
+    temporary.select();
+    document.execCommand("copy");
+    temporary.remove();
+    document.getElementById("copyStatus").textContent = "Nomor rekening disalin.";
+  }
+}
+function copyAccount(){copyText(document.getElementById("accountNumber").textContent.trim());}
+function copyWallet(){copyText(document.getElementById("walletNumber").textContent.trim());}
+</script>
+</body>
+</html>
